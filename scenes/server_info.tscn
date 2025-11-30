@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://nanbubhxta6f"]
+
+[ext_resource type="Script" path="res://scripts/ServerInfo.gd" id="1_nxgex"]
+
+[node name="ServerInfo" type="HBoxContainer"]
+script = ExtResource("1_nxgex")
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 2
+text = "test label"
+
+[node name="IP" type="Label" parent="."]
+layout_mode = 2
+text = "192.168.1.111"
+
+[node name="PlayerCount" type="Label" parent="."]
+layout_mode = 2
+text = "5"
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]

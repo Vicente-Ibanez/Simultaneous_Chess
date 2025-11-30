@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dsf0icnbop2ne"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8dk0l"]
+albedo_color = Color(0.415686, 0.423529, 0.423529, 1)
+
+[node name="GreyCreature" type="Node3D"]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
+material = SubResource("StandardMaterial3D_8dk0l")

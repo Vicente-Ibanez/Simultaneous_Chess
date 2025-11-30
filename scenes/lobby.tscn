@@ -1,0 +1,92 @@
+[gd_scene load_steps=4 format=3 uid="uid://es0s7ys38ob1"]
+
+[ext_resource type="Script" path="res://scripts/lobby.gd" id="1_hhk2l"]
+[ext_resource type="Script" path="res://scripts/ServerBrowser.gd" id="2_nnhd4"]
+[ext_resource type="PackedScene" uid="uid://nanbubhxta6f" path="res://scenes/server_info.tscn" id="3_gubaw"]
+
+[node name="Lobby" type="Node3D"]
+script = ExtResource("1_hhk2l")
+
+[node name="Host" type="Button" parent="."]
+offset_left = 208.0
+offset_top = 130.0
+offset_right = 252.0
+offset_bottom = 161.0
+text = "Host"
+
+[node name="StartGame" type="Button" parent="."]
+offset_left = 355.0
+offset_top = 124.0
+offset_right = 451.0
+offset_bottom = 155.0
+text = "Start Game"
+
+[node name="LineEdit" type="LineEdit" parent="."]
+offset_left = 137.0
+offset_top = 73.0
+offset_right = 391.0
+offset_bottom = 104.0
+
+[node name="Label" type="Label" parent="LineEdit"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Name"
+
+[node name="ServerBrowser" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_nnhd4")
+serverInfo = ExtResource("3_gubaw")
+
+[node name="Panel" type="Panel" parent="ServerBrowser"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 172.0
+offset_right = 640.0
+offset_bottom = 437.0
+
+[node name="ServerInfoLabel" type="HBoxContainer" parent="ServerBrowser/Panel"]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 1.0
+offset_right = 284.0
+offset_bottom = 41.0
+
+[node name="Name" type="Label" parent="ServerBrowser/Panel/ServerInfoLabel"]
+layout_mode = 2
+text = "Name"
+
+[node name="IP" type="Label" parent="ServerBrowser/Panel/ServerInfoLabel"]
+layout_mode = 2
+text = "IP"
+
+[node name="PlayerCount" type="Label" parent="ServerBrowser/Panel/ServerInfoLabel"]
+layout_mode = 2
+text = "Player Count"
+
+[node name="Join" type="Label" parent="ServerBrowser/Panel/ServerInfoLabel"]
+layout_mode = 2
+text = "Join"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ServerBrowser/Panel"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 40.0
+offset_right = 310.0
+offset_bottom = 80.0
+
+[node name="Label" type="Label" parent="ServerBrowser"]
+layout_mode = 0
+offset_left = 936.0
+offset_top = 49.0
+offset_right = 976.0
+offset_bottom = 72.0
+
+[node name="BroadcastTimer" type="Timer" parent="ServerBrowser"]
+
+[connection signal="pressed" from="Host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="StartGame" to="." method="_on_start_game_pressed"]
+[connection signal="timeout" from="ServerBrowser/BroadcastTimer" to="ServerBrowser" method="_on_broadcast_timer_timeout"]

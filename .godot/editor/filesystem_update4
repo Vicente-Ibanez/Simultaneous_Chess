@@ -1,0 +1,6 @@
+res://scenes/lobby.tscn
+res://scenes/player.tscn
+res://scripts/GameController.gd
+res://scripts/player.gd
+res://scenes/main_scene.tscn
+res://entities/creatures/blue_creature.tscn
