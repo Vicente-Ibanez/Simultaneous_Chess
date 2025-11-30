@@ -1,18 +1,17 @@
 [gd_scene load_steps=4 format=3 uid="uid://q4dodgjnqrv0"]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_h3jo1"]
-[ext_resource type="PackedScene" uid="uid://cu2wr73ve7tpm" path="res://entities/creatures/blue_creature.tscn" id="6_m862w"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gwnok"]
 properties/0/path = NodePath(".:syncPos")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ps8mg"]
+albedo_color = Color(0.270588, 0.6, 0.901961, 1)
+
 [node name="Player" type="CharacterBody3D" groups=["player"]]
 script = ExtResource("1_h3jo1")
-
-[node name="Self" parent="." instance=ExtResource("6_m862w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_interval = 0.1
@@ -21,3 +20,6 @@ replication_config = SubResource("SceneReplicationConfig_gwnok")
 [node name="Label" type="Label" parent="."]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
+material = SubResource("StandardMaterial3D_ps8mg")

@@ -2,7 +2,7 @@ extends Control
 
 signal found_server(ip, port, roomInfo)
 signal update_server(ip, port, roomInfo)
-signal joinGame(ip)
+signal joinLeaveGame(ip, join_bool)
 
 var broadcastTimer : Timer
 var RoomInfo = {"name": "name", "playerCount":0}
@@ -26,6 +26,7 @@ func setUp():
 		print_debug("Bound to Listen Port Successful", str(listenPort))
 		$Label.text = "Bound to Listen Port: true"
 	else:
+		
 		print_debug("Failed to bind to Listen Port!")
 		$Label.text = "Bound to Listen Port: false"
 
@@ -69,14 +70,14 @@ func _process(delta):
 		currentInfo.get_node("IP").text = serverip
 		currentInfo.get_node("PlayerCount").text = str(roomInfo.playerCount)
 		$Panel/VBoxContainer.add_child(currentInfo)
-		currentInfo.joinGame.connect(joinbyIP)
+		currentInfo.joinLeaveGame.connect(joinLeaveByIP)
 		found_server.emit(serverip, serverPort, roomInfo)
 
 
 func _on_broadcast_timer_timeout():
-	print("Broadcasting Game!")
+	#print_debug("Broadcasting Game!")
 	RoomInfo.playerCount = GameManager.Players.size()
-	
+	#print_debug(GameManager.Players)
 	var data = JSON.stringify(RoomInfo)
 	var packet = data.to_ascii_buffer()
 	broadcaster.put_packet(packet)
@@ -93,5 +94,7 @@ func clean_up():
 func _exit_tree():
 	clean_up()
 
-func joinbyIP(ip):
-	joinGame.emit(ip)
+func joinLeaveByIP(ip, join_bool):
+	print_debug("Emitting Join By IP")
+	joinLeaveGame.emit(ip, join_bool)
+

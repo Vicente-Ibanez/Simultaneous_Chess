@@ -1,6 +1,6 @@
 extends HBoxContainer
 
-signal joinGame(ip)
+signal joinLeaveGame(ip, join_bool)
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -11,6 +11,12 @@ func _ready():
 func _process(delta):
 	pass
 
-
-func _on_button_button_down():
-	joinGame.emit($IP.text)
+func _on_button_toggled(toggled_on):
+	print_debug("BUTTON TOGGLED" + str(toggled_on))
+	if toggled_on:
+		$JoinLeaveServer.text = "Leave Game"
+		print_debug("Emitting Join")
+		
+	else:
+		$JoinLeaveServer.text = "Join Game"
+	joinLeaveGame.emit($IP.text, toggled_on)
